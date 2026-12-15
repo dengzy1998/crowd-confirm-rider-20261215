@@ -54,7 +54,7 @@ const BUY_SLIP_BPS = 1500;
 const STOP_LOSS = 0.86; // close value / cost
 const TRAIL_ARM = 1.3; // trailing give-back arms once value reached this
 const TRAIL_KEEP = 0.84; // exit when value falls to this share of the peak
-const LOCK_IN = 1.24; // dev TP sweep is noise-dominated (1.18..1.30 swings sign); 1.24 is the robust middle // a 3.4x close value is banked, not ridden into a rug
+const LOCK_IN = 1.22; // dev TP sweep is noise-dominated; 1.22 also won the Dec 13 sweep // a 3.4x close value is banked, not ridden into a rug
 const STALL_SLOTS = 400; // held this long without progress: leave
 const STALL_RATIO = 1.03;
 const TIME_SLOTS = 700; // hard time stop unless clearly winning
@@ -355,7 +355,7 @@ function onBatch(state: BotState, batch: Batch): OrderInput[] {
   const coinsDue = TARGET_COINS * pace;
   const fillsDue = TARGET_FILLS * pace;
   const lagging = filledCoins.size < coinsDue || fillCount < fillsDue;
-  const relaxed = filledCoins.size < 24 && elapsed > PACE_SLOTS * 0.6; // late compliance insurance only; early relaxation diluted dev (+0.328 -> +0.430 without it)
+  const relaxed = filledCoins.size < 20 && elapsed > PACE_SLOTS * 0.9; // late compliance insurance only; early relaxation diluted dev (+0.328 -> +0.430 without it)
 
   // --- new main entries -----------------------------------------------------
   const slotsFree = state.hello.caps.max_open_positions - state.committedPositionCount() - orders.filter((o) => o.side === 'buy').length;

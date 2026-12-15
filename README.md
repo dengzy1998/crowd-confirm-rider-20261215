@@ -29,7 +29,7 @@ is still newborn (within ~110 slots) and the crowd has confirmed itself:
   occupied position slots, and dev net PnL fell from +0.43 to -0.01 SOL.
 
 Exits are managed against the spot mark-to-cost ratio: take-profit at
-+24%, stop-loss at -14%, a trailing give-back (exit at 84% of peak) once a
++22%, stop-loss at -14%, a trailing give-back (exit at 84% of peak) once a
 trade has run past +30%, a stall exit for positions that go nowhere for
 400 slots, a 700-slot time stop, and an immediate exit if the creator
 starts selling. It never averages down.
